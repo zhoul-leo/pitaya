@@ -428,7 +428,7 @@ func Start() {
 	)
 	listen()
 	periodicMetrics()
-
+	logger.Log.Infof("completely started pitaya")
 	defer func() {
 		timer.GlobalTicker.Stop()
 		app.running = false
