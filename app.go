@@ -345,7 +345,6 @@ func periodicMetrics() {
 
 // Start starts the app
 func Start() {
-	logger.Log.Infof("starting pitaya...")
 	if !app.configured {
 		logger.Log.Fatal("starting app without configuring it first! call pitaya.Configure()")
 	}
@@ -428,7 +427,6 @@ func Start() {
 	)
 	listen()
 	periodicMetrics()
-	logger.Log.Infof("completely started pitaya")
 	defer func() {
 		timer.GlobalTicker.Stop()
 		app.running = false
